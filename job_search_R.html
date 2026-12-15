@@ -201,6 +201,54 @@ footer { padding-bottom:16px !important; }
 #t1 th:nth-child(9) { width:9%; }
 #t1 th:nth-child(10) { width:9%; }
 @media (max-width:1100px) { .table-wrap { overflow-x:auto; } table { min-width:1000px !important; } }
+
+/* Tabs */
+.tabs { max-width:none; margin:0; padding:10px 12px 0; display:flex; gap:6px; border-bottom:2px solid #c9d3e3; }
+.tabs button {
+  font:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  border:1px solid #c9d3e3; border-bottom:none; border-radius:10px 10px 0 0;
+  padding:8px 18px; background:#dde5f1; color:var(--indigo); margin-bottom:-2px;
+}
+.tabs button:hover { background:#cfd9ea; }
+.tabs button[aria-selected="true"] { background:#fff; color:#0c1733; border-color:#c9d3e3; box-shadow:inset 0 3px 0 #fbbf24; }
+.tabs button:focus-visible { outline:2px solid #2b6cb0; outline-offset:1px; }
+.tabs .tabcount { font-weight:600; font-size:11px; color:var(--muted); margin-left:6px; }
+[hidden] { display:none !important; }
+/* AI Learning Plan */
+.planbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:10px 12px 2px; }
+.planintro { margin:0; flex:1 1 520px; color:var(--ink); font-size:12px; }
+.progress { display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 12px; font-size:12px; font-weight:700; color:var(--indigo); }
+.progress .bar { width:140px; height:8px; background:#e3e8f0; border-radius:999px; overflow:hidden; }
+.progress .bar > span { display:block; height:100%; width:0; background:linear-gradient(90deg,#0e7c7b,#0f7b4a); transition:width .2s; }
+button.reset { font:inherit; font-size:12px; font-weight:600; cursor:pointer; border:1px solid #c9d3e3; background:#fff; color:#9a3412; border-radius:8px; padding:5px 12px; }
+button.reset:hover { background:#fde8dc; }
+.legend { display:flex; flex-wrap:wrap; gap:6px; padding:6px 12px 2px; }
+.phasepill { display:inline-block; border-radius:999px; padding:1px 8px; font-size:10.5px; font-weight:700; white-space:nowrap; }
+#plan .phlabel { display:block; font-size:10.5px; color:var(--muted); margin-top:2px; }
+#plan table { min-width:0 !important; }
+#plan th { cursor:default; }
+#plan th:hover { background:var(--indigo); }
+#plan th:nth-child(1) { width:4.5%; }
+#plan th:nth-child(2) { width:6.5%; }
+#plan th:nth-child(3) { width:14%; }
+#plan th:nth-child(4) { width:13%; }
+#plan th:nth-child(5) { width:33%; }
+#plan th:nth-child(6) { width:13%; }
+#plan th:nth-child(7) { width:6%; }
+#plan th:nth-child(8) { width:10%; }
+#plan td.done { text-align:center; }
+#plan td.done input { width:16px; height:16px; cursor:pointer; accent-color:#0f7b4a; margin:0; }
+#plan td.wk { font-weight:700; color:#2b4a7a; white-space:nowrap; }
+#plan td.tm { white-space:nowrap; }
+#plan tr.phase-1 td:first-child { box-shadow:inset 4px 0 0 #1d4f91; }
+#plan tr.phase-2 td:first-child { box-shadow:inset 4px 0 0 #0e7c7b; }
+#plan tr.phase-3 td:first-child { box-shadow:inset 4px 0 0 #0f7b4a; }
+#plan tr.phase-4 td:first-child { box-shadow:inset 4px 0 0 #b45309; }
+#plan tr.phase-5 td:first-child { box-shadow:inset 4px 0 0 #5b21b6; }
+#plan tr.phase-6 td:first-child { box-shadow:inset 4px 0 0 #be185d; }
+#plan tr.done td { color:#6b7280; }
+#plan tr.done td.action { text-decoration:line-through; text-decoration-color:#b6bcc7; }
+@media print { .tabs { display:none !important; } #panel-plan[hidden], #panel-shortlist[hidden] { display:block !important; } }
 </style>
 </head>
 <body>
@@ -221,6 +269,12 @@ footer { padding-bottom:16px !important; }
 </div>
 </div></header>
 
+<nav class="tabs" role="tablist" aria-label="Report tabs">
+  <button type="button" role="tab" id="tab-shortlist" aria-controls="panel-shortlist" aria-selected="true" data-tab="shortlist">Shortlist <span class="tabcount">50 roles</span></button>
+  <button type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" data-tab="plan">AI Learning Plan <span class="tabcount">24 weeks</span></button>
+</nav>
+
+<div id="panel-shortlist" role="tabpanel" aria-labelledby="tab-shortlist">
 <div class="toolbar">
   <input type="search" id="q" placeholder="Search titles, companies, skills, contacts…" aria-label="Filter the shortlist">
   <span class="hint">Click a column header to sort. Fit bands: 90%+ green, 80s teal, 70s blue.</span>
@@ -253,6 +307,53 @@ footer { padding-bottom:16px !important; }
 <p class="note">Fit weights: required skills 30, overall requirements 25, experience 20, industry 10, title/seniority 8, preferred skills 7. Location is a pass/fail gate and posting age is not part of the score.
 The Contact column lists a job poster, recruiter, or hiring manager only when that person is publicly tied to the posting (LinkedIn “Meet the hiring team” / job poster, a name in the description, or a careers-page name). Emails are included only when listed verbatim; none were. Generic HR inboxes are omitted. “Not available” means no such public name was found after checking the LinkedIn guest posting and the employer careers page where one was on file.
 </p>
+</div><!-- /panel-shortlist -->
+
+<div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+  <div class="planbar">
+    <p class="planintro">24-week plan at about 3–4 hours a week, all non-technical and centered on her quality/compliance field. The only paid item is the ISO 42001 Lead Auditor course.</p>
+    <div class="progress" id="planprogress" aria-live="polite"><span id="planprogresstext">0 of 24 weeks done</span><span class="bar"><span id="planprogressbar"></span></span></div>
+    <button type="button" class="reset" id="planreset">Reset progress</button>
+  </div>
+  <div class="legend"><span class='phasepill' style='background:#e8eef8;color:#1d4f91'>Phase 1 · weeks 1–4: Understand AI</span><span class='phasepill' style='background:#e6f4f4;color:#0e7c7b'>Phase 2 · weeks 5–8: First badge and daily AI use</span><span class='phasepill' style='background:#e6f6ee;color:#0f7b4a'>Phase 3 · weeks 9–14: AI in quality and regulations</span><span class='phasepill' style='background:#fdf0e0;color:#b45309'>Phase 4 · weeks 15–18: Use it at work and get visible</span><span class='phasepill' style='background:#ede9fe;color:#5b21b6'>Phase 5 · weeks 19–22: The key credential</span><span class='phasepill' style='background:#fce7f3;color:#be185d'>Phase 6 · weeks 23–24: Apply</span></div>
+  <section id="plan">
+    <h2>AI Learning Plan <span class="meta">24 weeks · about 3–4 hrs/week · tick Done as each week is finished; progress is saved in this browser</span></h2>
+    <div class="table-wrap">
+      <table id="tplan">
+        <thead><tr>
+          <th>Done</th><th>Week</th><th>Phase</th><th>Goal</th><th>Course / Action</th><th>Link</th><th>Time</th><th>Badge / Output</th>
+        </tr></thead>
+        <tbody>
+        <tr class='planrow phase-1' data-weeks='1'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='1' aria-label='Week 1 done'></label></td><td class='wk'>Week 1</td><td class='ph'><span class='phasepill' style='background:#e8eef8;color:#1d4f91'>Phase 1</span><span class='phlabel'>Understand AI</span></td><td>Understand AI</td><td class='action'>Elements of AI, chapters 1–2. Try ChatGPT or Copilot on one non-confidential task.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://www.elementsofai.com/'>Elements of AI</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-1' data-weeks='2'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='2' aria-label='Week 2 done'></label></td><td class='wk'>Week 2</td><td class='ph'><span class='phasepill' style='background:#e8eef8;color:#1d4f91'>Phase 1</span><span class='phlabel'>Understand AI</span></td><td>Understand AI</td><td class='action'>Elements of AI, chapters 3–4. Use AI to summarize a public FDA warning letter.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://www.elementsofai.com/'>Elements of AI</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-1' data-weeks='3'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='3' aria-label='Week 3 done'></label></td><td class='wk'>Week 3</td><td class='ph'><span class='phasepill' style='background:#e8eef8;color:#1d4f91'>Phase 1</span><span class='phlabel'>Understand AI</span></td><td>Understand AI</td><td class='action'>Elements of AI, chapters 5–6, plus the peer reviews. Get the free certificate.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://www.elementsofai.com/'>Elements of AI</a></td><td class='tm'>~3–4 hrs</td><td>Free Elements of AI certificate</td></tr>
+        <tr class='planrow phase-1' data-weeks='4'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='4' aria-label='Week 4 done'></label></td><td class='wk'>Week 4</td><td class='ph'><span class='phasepill' style='background:#e8eef8;color:#1d4f91'>Phase 1</span><span class='phlabel'>Understand AI</span></td><td>Understand AI</td><td class='action'>Add the certificate to LinkedIn and start IBM SkillsBuild AI Fundamentals.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://skillsbuild.org/digital-credentials'>IBM SkillsBuild AI Fundamentals</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-2' data-weeks='5'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='5' aria-label='Week 5 done'></label></td><td class='wk'>Week 5</td><td class='ph'><span class='phasepill' style='background:#e6f4f4;color:#0e7c7b'>Phase 2</span><span class='phlabel'>First badge and daily AI use</span></td><td>First badge and daily AI use</td><td class='action'>IBM AI Fundamentals courses and quizzes.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://skillsbuild.org/digital-credentials'>IBM SkillsBuild AI Fundamentals</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-2' data-weeks='6'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='6' aria-label='Week 6 done'></label></td><td class='wk'>Week 6</td><td class='ph'><span class='phasepill' style='background:#e6f4f4;color:#0e7c7b'>Phase 2</span><span class='phlabel'>First badge and daily AI use</span></td><td>First badge and daily AI use</td><td class='action'>IBM AI Fundamentals courses and quizzes.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://skillsbuild.org/digital-credentials'>IBM SkillsBuild AI Fundamentals</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-2' data-weeks='7'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='7' aria-label='Week 7 done'></label></td><td class='wk'>Week 7</td><td class='ph'><span class='phasepill' style='background:#e6f4f4;color:#0e7c7b'>Phase 2</span><span class='phlabel'>First badge and daily AI use</span></td><td>First badge and daily AI use</td><td class='action'>Final assessment, then claim the free IBM badge and post it.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://skillsbuild.org/digital-credentials'>IBM SkillsBuild AI Fundamentals</a></td><td class='tm'>~3–4 hrs</td><td>Free IBM badge</td></tr>
+        <tr class='planrow phase-2' data-weeks='8'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='8' aria-label='Week 8 done'></label></td><td class='wk'>Week 8</td><td class='ph'><span class='phasepill' style='background:#e6f4f4;color:#0e7c7b'>Phase 2</span><span class='phlabel'>First badge and daily AI use</span></td><td>First badge and daily AI use</td><td class='action'>Practice with AI on her own kind of work: an SOP outline, a CAPA problem statement and a complaint-trend summary from sample data.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-3' data-weeks='9'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='9' aria-label='Week 9 done'></label></td><td class='wk'>Week 9</td><td class='ph'><span class='phasepill' style='background:#e6f6ee;color:#0f7b4a'>Phase 3</span><span class='phlabel'>AI in quality and regulations</span></td><td>AI in quality and regulations</td><td class='action'>AI in Medical Imaging from Politecnico di Milano. It&#x27;s non-technical, covers EU AI Act duties and gives a free Open Badge.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://www.pok.polimi.it/course/view.php?id=281'>AI in Medical Imaging (Politecnico di Milano)</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-3' data-weeks='10'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='10' aria-label='Week 10 done'></label></td><td class='wk'>Week 10</td><td class='ph'><span class='phasepill' style='background:#e6f6ee;color:#0f7b4a'>Phase 3</span><span class='phlabel'>AI in quality and regulations</span></td><td>AI in quality and regulations</td><td class='action'>AI in Medical Imaging from Politecnico di Milano. It&#x27;s non-technical, covers EU AI Act duties and gives a free Open Badge.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://www.pok.polimi.it/course/view.php?id=281'>AI in Medical Imaging (Politecnico di Milano)</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-3' data-weeks='11'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='11' aria-label='Week 11 done'></label></td><td class='wk'>Week 11</td><td class='ph'><span class='phasepill' style='background:#e6f6ee;color:#0f7b4a'>Phase 3</span><span class='phlabel'>AI in quality and regulations</span></td><td>AI in quality and regulations</td><td class='action'>AI in Medical Imaging from Politecnico di Milano. It&#x27;s non-technical, covers EU AI Act duties and gives a free Open Badge.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://www.pok.polimi.it/course/view.php?id=281'>AI in Medical Imaging (Politecnico di Milano)</a></td><td class='tm'>~3–4 hrs</td><td>Free Open Badge</td></tr>
+        <tr class='planrow phase-3' data-weeks='12'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='12' aria-label='Week 12 done'></label></td><td class='wk'>Week 12</td><td class='ph'><span class='phasepill' style='background:#e6f6ee;color:#0f7b4a'>Phase 3</span><span class='phlabel'>AI in quality and regulations</span></td><td>AI in quality and regulations</td><td class='action'>FDA&#x27;s guidance on AI-enabled devices and the Good Machine Learning Practice principles, read only for the quality, change-control and post-market parts.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-3' data-weeks='13'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='13' aria-label='Week 13 done'></label></td><td class='wk'>Week 13</td><td class='ph'><span class='phasepill' style='background:#e6f6ee;color:#0f7b4a'>Phase 3</span><span class='phlabel'>AI in quality and regulations</span></td><td>AI in quality and regulations</td><td class='action'>EU AI Act summary, focusing on high-risk AI and how it overlaps with MDR and IVDR.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-3' data-weeks='14'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='14' aria-label='Week 14 done'></label></td><td class='wk'>Week 14</td><td class='ph'><span class='phasepill' style='background:#e6f6ee;color:#0f7b4a'>Phase 3</span><span class='phlabel'>AI in quality and regulations</span></td><td>AI in quality and regulations</td><td class='action'>Smart QA Academy&#x27;s free lessons on post-market monitoring of AI, vigilance, using AI safely in quality and regulatory work, and adding AI governance to the QMS.</td><td class='lnk'><a target='_blank' rel='noopener' href='https://smartqaacademy.com/lessons/'>Smart QA Academy free lessons</a></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-4' data-weeks='15'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='15' aria-label='Week 15 done'></label></td><td class='wk'>Week 15</td><td class='ph'><span class='phasepill' style='background:#fdf0e0;color:#b45309'>Phase 4</span><span class='phlabel'>Use it at work and get visible</span></td><td>Use it at work and get visible</td><td class='action'>Learn how AI is used in complaint intake, adverse-event triage and signal detection, including the AI features in Veeva and TrackWise.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-4' data-weeks='16'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='16' aria-label='Week 16 done'></label></td><td class='wk'>Week 16</td><td class='ph'><span class='phasepill' style='background:#fdf0e0;color:#b45309'>Phase 4</span><span class='phlabel'>Use it at work and get visible</span></td><td>Use it at work and get visible</td><td class='action'>Propose a small AI project at work, like an AI-use SOP for the quality team or a pilot of AI complaint trending with human review.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-4' data-weeks='17'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='17' aria-label='Week 17 done'></label></td><td class='wk'>Week 17</td><td class='ph'><span class='phasepill' style='background:#fdf0e0;color:#b45309'>Phase 4</span><span class='phlabel'>Use it at work and get visible</span></td><td>Use it at work and get visible</td><td class='action'>Update her LinkedIn headline and Skills, and write her first post.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-4' data-weeks='18'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='18' aria-label='Week 18 done'></label></td><td class='wk'>Week 18</td><td class='ph'><span class='phasepill' style='background:#fdf0e0;color:#b45309'>Phase 4</span><span class='phlabel'>Use it at work and get visible</span></td><td>Use it at work and get visible</td><td class='action'>Ask her manager to sponsor the ISO 42001 Lead Auditor course, and write a second post.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-5' data-weeks='19'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='19' aria-label='Week 19 done'></label></td><td class='wk'>Week 19</td><td class='ph'><span class='phasepill' style='background:#ede9fe;color:#5b21b6'>Phase 5</span><span class='phlabel'>The key credential</span></td><td>The key credential</td><td class='action'>ISO/IEC 42001 Lead Auditor course, ideally through BSI to match her ISO 13485 credential. This is the only paid item.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-5' data-weeks='20'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='20' aria-label='Week 20 done'></label></td><td class='wk'>Week 20</td><td class='ph'><span class='phasepill' style='background:#ede9fe;color:#5b21b6'>Phase 5</span><span class='phlabel'>The key credential</span></td><td>The key credential</td><td class='action'>ISO/IEC 42001 Lead Auditor course, ideally through BSI to match her ISO 13485 credential. This is the only paid item.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-5' data-weeks='21'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='21' aria-label='Week 21 done'></label></td><td class='wk'>Week 21</td><td class='ph'><span class='phasepill' style='background:#ede9fe;color:#5b21b6'>Phase 5</span><span class='phlabel'>The key credential</span></td><td>The key credential</td><td class='action'>ISO/IEC 42001 Lead Auditor course, ideally through BSI to match her ISO 13485 credential. This is the only paid item.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-5' data-weeks='22'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='22' aria-label='Week 22 done'></label></td><td class='wk'>Week 22</td><td class='ph'><span class='phasepill' style='background:#ede9fe;color:#5b21b6'>Phase 5</span><span class='phlabel'>The key credential</span></td><td>The key credential</td><td class='action'>Take the exam and add it to LinkedIn.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td>ISO/IEC 42001 Lead Auditor certification (added to LinkedIn)</td></tr>
+        <tr class='planrow phase-6' data-weeks='23'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='23' aria-label='Week 23 done'></label></td><td class='wk'>Week 23</td><td class='ph'><span class='phasepill' style='background:#fce7f3;color:#be185d'>Phase 6</span><span class='phlabel'>Apply</span></td><td>Apply</td><td class='action'>Update her resume with an &quot;AI in Quality &amp; Compliance&quot; section and point the job search toward roles that mention AI, automation or digital quality.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        <tr class='planrow phase-6' data-weeks='24'><td class='done'><label class='wkbox'><input type='checkbox' class='plandone' data-week='24' aria-label='Week 24 done'></label></td><td class='wk'>Week 24</td><td class='ph'><span class='phasepill' style='background:#fce7f3;color:#be185d'>Phase 6</span><span class='phlabel'>Apply</span></td><td>Apply</td><td class='action'>Start applying to the best matches, and offer a talk to a local ASQ or RAPS chapter.</td><td class='lnk'><span class='na'>—</span></td><td class='tm'>~3–4 hrs</td><td><span class='na'>—</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div><!-- /panel-plan -->
+
 <footer>Generated Dec 15, 2026, about 5:00 PM, America/Chicago. Sources: LinkedIn guest search + Google-indexed web search (Indeed, Built In, BioSpace and others). Inputs: digest-2026-11-17-cumulative.json + digest-2026-12-15.json.</footer>
 
 <script>
@@ -263,7 +364,7 @@ The Contact column lists a job poster, recruiter, or hiring manager only when th
   function filterAll() {
     var q = (document.getElementById("q").value || "").trim().toLowerCase();
     var total = 0, shown = 0;
-    document.querySelectorAll("table").forEach(function (table) {
+    document.querySelectorAll("#t1").forEach(function (table) {
       Array.from(table.tBodies[0].rows).forEach(function (row) {
         total += 1;
         var hay = row.getAttribute("data-text") || row.textContent.toLowerCase();
@@ -293,7 +394,7 @@ The Contact column lists a job poster, recruiter, or hiring manager only when th
     });
     rows.forEach(function (r) { tbody.appendChild(r); });
   }
-  document.querySelectorAll("table thead th").forEach(function (th) {
+  document.querySelectorAll("#t1 thead th").forEach(function (th) {
     th.addEventListener("click", function () {
       var table = th.closest("table");
       var col = parseInt(th.getAttribute("data-key"), 10);
@@ -313,6 +414,85 @@ The Contact column lists a job poster, recruiter, or hiring manager only when th
   });
   document.getElementById("q").addEventListener("input", filterAll);
   filterAll();
+})();
+
+(function () {
+  // ---- Tabs (plain JS; last tab remembered via URL hash, #plan) ----
+  var tabs = { shortlist: document.getElementById("tab-shortlist"), plan: document.getElementById("tab-plan") };
+  var panels = { shortlist: document.getElementById("panel-shortlist"), plan: document.getElementById("panel-plan") };
+  function showTab(name, updateHash) {
+    if (!panels[name]) name = "shortlist";
+    Object.keys(panels).forEach(function (k) {
+      var on = k === name;
+      panels[k].hidden = !on;
+      tabs[k].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[k].tabIndex = on ? 0 : -1;
+    });
+    if (updateHash) {
+      var h = name === "plan" ? "#plan" : "#shortlist";
+      if (location.hash !== h) {
+        try { history.replaceState(null, "", h); } catch (e) { location.hash = h; }
+      }
+    }
+  }
+  function fromHash() {
+    var h = (location.hash || "").replace("#", "").toLowerCase();
+    showTab(h === "plan" ? "plan" : "shortlist", false);
+  }
+  Object.keys(tabs).forEach(function (k) {
+    tabs[k].addEventListener("click", function () { showTab(k, true); });
+    tabs[k].addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+        var other = k === "plan" ? "shortlist" : "plan";
+        showTab(other, true); tabs[other].focus();
+      }
+    });
+  });
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  // ---- AI plan checkboxes persisted in localStorage ----
+  var KEY = "richa-ai-plan-v1";
+  var TOTAL = 24;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#tplan input.plandone"));
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); return (v && typeof v === "object") ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function save(state) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) done += 1; });
+    document.getElementById("planprogresstext").textContent = done + " of " + TOTAL + " weeks done";
+    document.getElementById("planprogressbar").style.width = (TOTAL ? (100 * done / TOTAL) : 0) + "%";
+    document.querySelectorAll("#tplan tbody tr").forEach(function (tr) {
+      var bs = Array.prototype.slice.call(tr.querySelectorAll("input.plandone"));
+      tr.classList.toggle("done", bs.length > 0 && bs.every(function (b) { return b.checked; }));
+    });
+  }
+  function apply() {
+    var st = load();
+    boxes.forEach(function (b) { b.checked = !!st[b.getAttribute("data-week")]; });
+    render();
+  }
+  boxes.forEach(function (b) {
+    b.addEventListener("change", function () {
+      var st = load();
+      var w = b.getAttribute("data-week");
+      if (b.checked) st[w] = true; else delete st[w];
+      save(st);
+      render();
+    });
+  });
+  document.getElementById("planreset").addEventListener("click", function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    boxes.forEach(function (b) { b.checked = false; });
+    render();
+  });
+  window.addEventListener("storage", function (ev) { if (ev.key === KEY) apply(); });
+  apply();
 })();
 </script>
 </body>
